@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket 2 Love – Каталог Профілів</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+  <!-- КОМПЛЕКСНЕ ВИПРАВЛЕННЯ: ХЕДЕР + МОБІЛЬНЕ МЕНЮ -->
+<header class="main-header" id="main-header">
+    <a href="index.html" class="logo-link">
+        <img src="assets/img/logo.png" alt="Логотип Ticket 2 Love" class="logo">
+    </a>
+
+    <nav class="main-nav" aria-label="Основна навігація">
+        <a href="index.html">Головна</a>
+        <a href="catalogue.html">Каталог</a>
+    </nav>
+
+    <!-- Елемент з іконкою сердечка для обраних профілів -->
+    <button id="selection-heart-btn" class="selection-heart-btn" type="button" aria-label="Ваш вибір" onclick="toggleSelectionModal()" data-count="0">
+        <svg class="heart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+        <span class="heart-text">Ваш вибір</span>
+        <span class="selection-count">(0)</span>
+    </button>
+
+    <button class="hamburger-btn" type="button" aria-label="Відкрити меню" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="hamburger-btn__line"></span>
+        <span class="hamburger-btn__line"></span>
+        <span class="hamburger-btn__line"></span>
+    </button>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Мобільна навігація" aria-hidden="true" tabindex="-1">
+        <ul class="mobile-menu__list">
+            <li class="mobile-menu__item"><a class="mobile-menu__link" href="index.html">Головна</a></li>
+            <li class="mobile-menu__item"><a class="mobile-menu__link" href="catalogue.html">Каталог</a></li>
+        </ul>
+    </nav>
+</header>
+
+    <main>
+        <section id="profile-catalogue" class="catalogue-section">
+            <h1 id="catalogue-title" class="section-title fade-in">Каталог Профілів</h1> 
+            
+            <div class="catalogue-controls">
+    <div class="age-filter">
+        <label for="age-range">Вік: <span id="age-value">18–55</span></label>
+        <input type="range" id="age-range" min="18" max="55" value="55" class="age-slider">
+    </div>
+</div>
+
+
+            <div class="profile-grid" id="profile-grid"> 
+            </div>
+
+<!-- Пагінація -->
+<div class="pagination" id="pagination"></div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Ticket 2 Love. Усі права захищені. | <a href="#">Політика Конфіденційності</a></p>
+  </footer>
+
+<!-- Модальне вікно для обраних профілів -->
+<div id="selection-modal" class="selection-modal" aria-hidden="true">
+    <div class="selection-modal__overlay" onclick="toggleSelectionModal()"></div>
+    <div class="selection-modal__content">
+        <div class="selection-modal__header">
+            <h2 class="selection-modal__title">Ваш вибір</h2>
+            <button class="selection-modal__close" onclick="toggleSelectionModal()" aria-label="Закрити">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="selection-modal__body">
+            <div id="selected-profiles-list" class="selected-profiles-list">
+                <!-- Список обраних профілів буде динамічно заповнений -->
+            </div>
+        </div>
+        <div class="selection-modal__footer">
+            <a href="application.html" id="modal-proceed-btn" class="cta-button cta-her disabled" disabled>
+                Надіслати заявку організатору <span id="modal-select-count">(0/3)</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="js/profiles.js"></script>
+<script src="js/script.js"></script>
+
+<!-- (якщо хочеш — можеш залишити перевірку, але після profiles.js) -->
+<script>
+  if (typeof profiles === 'undefined') {
+    document.body.innerHTML = `<div style="...">ПОМИЛКА! profiles.js не завантажено</div>`;
+  }
+  
+  // Функція toggleSelectionModal перенесена в script.js
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
